@@ -31,12 +31,25 @@ function operate(operator, first, second){
     }
 }
 
-let clear = document.querySelector(".button-clear");
+
+let screen = document.querySelector("#screen")
+
+for(let i =0; i<10;i++){
+    let button = document.querySelector("#button"+i);
+    button.addEventListener("click",()=>{
+        screen.textContent += button.textContent;
+    })
+}
+
+
+let clear = document.querySelector("#button-clear");
 
 clear.addEventListener("click", () => {
-    if(clear.textContent == "AC"){
-        clear.textContent == "CE"
-    }else{
-        clear.textContent == "AC"
-    }
+    screen.textContent = ''
+})
+
+let undo = document.querySelector("#button-undo");
+
+undo.addEventListener("click", () =>{
+    screen.textContent = screen.textContent.substring(0,screen.textContent.length - 1);
 })
