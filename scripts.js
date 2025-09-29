@@ -26,7 +26,17 @@ function operate(operator, first, second){
         break;
         case "X": return multiply(first,second);
         break;
-        case "/": return divide(first,second);
+        case "÷": return divide(first,second);
         break;
     }
 }
+
+let clear = document.querySelector(".button-clear");
+
+clear.addEventListener("click", () => {
+    if(clear.textContent == "AC"){
+        clear.textContent == "CE"
+    }else{
+        clear.textContent == "AC"
+    }
+})
